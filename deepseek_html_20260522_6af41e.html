@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>英语综合课本 · 全8单元完整版</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
+            background: #f0f4f8;
+            color: #1a2c3e;
+            line-height: 1.65;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* 布局：桌面端两栏，手机端自动折叠 */
+        .layout {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .toc-sidebar {
+            flex: 1.2;
+            min-width: 240px;
+            background: white;
+            border-radius: 28px;
+            padding: 1.5rem 1rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+        }
+
+        .main-content {
+            flex: 3.5;
+            min-width: 280px;
+        }
+
+        .toc-sidebar h2 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #0f3b5c;
+            border-left: 4px solid #2c7da0;
+            padding-left: 12px;
+            margin-bottom: 1.2rem;
+        }
+
+        .toc-sidebar ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .toc-sidebar li a {
+            display: block;
+            padding: 8px 12px;
+            background: #eef2f5;
+            border-radius: 40px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            color: #1e4a6e;
+            transition: 0.2s;
+        }
+
+        .toc-sidebar li a:hover, .toc-sidebar li a.active {
+            background: #2c7da0;
+            color: white;
+        }
+
+        .lesson-card {
+            background: white;
+            border-radius: 28px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+        }
+
+        .lesson-header {
+            border-bottom: 2px solid #e2edf2;
+            padding-bottom: 0.6rem;
+            margin-bottom: 1.4rem;
+        }
+
+        .unit-badge {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #2c7da0;
+            font-weight: 600;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            margin-top: 0.3rem;
+            color: #0b3b4f;
+        }
+
+        .dialogue p, .passage p {
+            margin-bottom: 0.8rem;
+        }
+
+        .speaker {
+            font-weight: 700;
+            color: #1f6392;
+            margin-top: 0.8rem;
+            margin-bottom: 0.2rem;
+        }
+
+        strong, b {
+            color: #c44536;
+            font-weight: 600;
+        }
+
+        .quiz, .reflection, .exercise {
+            background: #fef7e0;
+            border-radius: 20px;
+            padding: 1rem 1.5rem;
+            margin-top: 1.8rem;
+            border-left: 5px solid #e6b422;
+        }
+
+        .quiz p, .reflection p, .exercise p {
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+        }
+
+        .quiz-option {
+            margin: 0.5rem 0 0.5rem 1.2rem;
+        }
+
+        .answer-btn {
+            background: #2c7da0;
+            color: white;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 40px;
+            margin-top: 10px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.8rem;
+            color: #5b6e8c;
+            border-top: 1px solid #cbdce6;
+            padding-top: 2rem;
+            margin-top: 1rem;
+        }
+
+        @media (max-width: 750px) {
+            .layout { flex-direction: column; }
+            .toc-sidebar { position: static; }
+            .lesson-card { padding: 1.3rem; }
+            h1 { font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="layout">
+        <aside class="toc-sidebar">
+            <h2>📖 课文目录</h2>
+            <ul id="toc-list">
+                <li><a href="#unit1" data-unit="1">Unit 1 · 香格里拉 & 徐霞客</a></li>
+                <li><a href="#unit2" data-unit="2">Unit 2 · 看医生 & 运动即良药</a></li>
+                <li><a href="#unit3" data-unit="3">Unit 3 · 实习经历 & 华夏公司</a></li>
+                <li><a href="#unit4" data-unit="4">Unit 4 · 志愿者申请 & 故宫招募</a></li>
+                <li><a href="#unit5" data-unit="5">Unit 5 · 毕加索 & 丝绸之路</a></li>
+                <li><a href="#unit6" data-unit="6">Unit 6 · 瑞士手表 & 庖丁解牛</a></li>
+                <li><a href="#unit7" data-unit="7">Unit 7 · 农业无人机 & 科技生活</a></li>
+                <li><a href="#unit8" data-unit="8">Unit 8 · 垃圾分类 & 童年溪流</a></li>
+            </ul>
+            <p style="font-size:0.7rem; margin-top:1rem; color:#5a6e85;">✨ 完整课本 · 对话+阅读+练习</p>
+        </aside>
+
+        <main class="main-content">
+            <!-- ================= Unit 1 ================= -->
+            <div id="unit1" class="lesson-card">
+                <div class="lesson-header"><span class="unit-badge">Unit 1 · 旅行与文化</span><h1>Shangri-La & Xu Xiake</h1></div>
+                <div class="dialogue">
+                    <p><em>The guide is giving an on-the-way introduction to the tour group on the coach.</em></p>
+                    <div class="speaker">Guide:</div> <p>We are now in the north of Yunnan Province. In front of us is Shangri-La (香格里拉).</p>
+                    <div class="speaker">Tourist:</div> <p>Look at the snowy mountains!</p>
+                    <div class="speaker">Guide:</div> <p>That's right. The upper part of the mountains is <strong>covered</strong> with snow all year round. The mountains are home to all kinds of wild animals.</p>
+                    <div class="speaker">Tourist:</div> <p>What is the most famous scenic spot here?</p>
+                    <div class="speaker">Guide:</div> <p>There are a great many!</p>
+                    <div class="speaker">Tourist:</div> <p>Sounds great! So we'll be able to see many beautiful places.</p>
+                    <div class="speaker">Guide:</div> <p>You certainly will. It's really worth visiting.</p>
+                    <div class="speaker">Tourist:</div> <p>Could you tell us more about Shangri-La?</p>
+                    <div class="speaker">Guide:</div> <p>Yes. Shangri-La is also rich in ethnic (民族的) culture. On our <strong>journey</strong> you will <strong>experience</strong> their special songs and dances.</p>
+                    <div class="speaker">Tourist:</div> <p>I can't wait to get there.</p>
+                    <div class="speaker">Guide:</div> <p>Well, we'll be there in 20 minutes.</p>
+                </div>
+                <div class="passage">
+                    <p>Xu Xiake (1587–1641) was a famous traveler in the Ming <strong>Dynasty</strong>. He became interested in books about different places at an early age and wanted to <strong>travel</strong>. When he was 19, his father died, and he had to <strong>take care of</strong> his mother. However, Xu never <strong>gave up</strong> his dream of traveling.</p>
+                    <p>With the support of his family, Xu <strong>set off</strong> for the first time at the age of 22 and took four <strong>major</strong> trips in his lifetime. <strong>In order to</strong> take more first-hand experiences, he <strong>avoided</strong> traveling <strong>comfortably</strong>. Xu chose to go almost everywhere on foot and carried his <strong>luggage</strong> on his back. Although he experienced <strong>all sorts of</strong> difficulties, Xu never thought of <strong>quitting</strong>.</p>
+                    <p>Xu spent over 30 years traveling <strong>throughout</strong> the country. He carefully studied the places he passed through and <strong>recorded</strong> his experiences and <strong>discoveries</strong> in his diary. Due to his <strong>efforts</strong>, the diary <strong>finally</strong> became <em>The Travel Notes of Xu Xiake</em>. It is well known for its value in Chinese history.</p>
+                </div>
+                <div class="quiz">
+                    <p>📌 选择最佳标题 (Choose the best title)</p>
+                    <div class="quiz-option"><input type="radio" name="q1" value="A"> A. Traveling Is the Best Education</div>
+                    <div class="quiz-option"><input type="radio" name="q1" value="B"> B. The One Who Traveled for Life</div>
+                    <div class="quiz-option"><input type="radio" name="q1" value="C"> C. The Life Story of Xu Xiake</div>
+                    <button class="answer-btn" onclick="checkAnswer('q1','B','ans1')">查看答案</button>
+                    <div id="ans1" style="margin-top:8px; font-size:0.85rem;"></div>
+                </div>
+            </div>
+
+            <!-- ================= Unit 2 ================= -->
+            <div id="unit2" class="lesson-card">
+                <div class="lesson-header"><span class="unit-badge">Unit 2 · 健康生活</span><h1>Seeing a Doctor & Exercise Matters</h1></div>
+                <div class="dialogue">
+                    <p><em>Jack, a German <strong>technician</strong> working in Shanghai, doesn't feel well and goes to see a doctor.</em></p>
+                    <div class="speaker">Jack:</div> <p>Good morning, sir. Here is my <strong>appointment</strong> number.</p>
+                    <div class="speaker">Doctor:</div> <p>Thank you. So, what's wrong with you?</p>
+                    <div class="speaker">Jack:</div> <p>I have a sore throat and a <strong>terrible</strong> <strong>cough</strong>, and my <strong>temperature</strong> is over 39°C.</p>
+                    <div class="speaker">Doctor:</div> <p>I see. How long have you been like this?</p>
+                    <div class="speaker">Jack:</div> <p>Since yesterday evening.</p>
+                    <div class="speaker">Doctor:</div> <p>Please open your mouth and say "Ah." Hmm, I'm afraid you have a bad cold.</p>
+                    <div class="speaker">Jack:</div> <p>Is there anything I can do about it? I feel really bad.</p>
+                    <div class="speaker">Doctor:</div> <p>Yes. Take this medicine three times a day and drink more water.</p>
+                    <div class="speaker">Jack:</div> <p>What else should I pay attention to?</p>
+                    <div class="speaker">Doctor:</div> <p>You should avoid heavy food and have a good rest.</p>
+                    <div class="speaker">Jack:</div> <p>Thank you.</p>
+                    <div class="speaker">Doctor:</div> <p>You're welcome. Take care!</p>
+                </div>
+                <div class="passage">
+                    <p>People are less <strong>active</strong> nowadays, partly because technology has made our lives easier. There is public transport for us to take. There are washing machines to wash our clothes. We enjoy ourselves in front of a screen. Fewer people are doing manual (体力的) work, and most of us have jobs that involve little <strong>physical</strong> effort. <strong>As a result</strong>, we move around less, <strong>burn off</strong> less <strong>energy</strong>, and have more health problems.</p>
+                    <p>So, what should we do to <strong>handle</strong> this modern problem? Exercise is a great cure we have always had, but sadly we have ignored it for too long.</p>
+                    <p>Evidence shows that whatever your age, exercise can help you lead a healthier and happier life. People who exercise often have fewer chances to <strong>develop</strong> many long-term <strong>illnesses</strong> such as heart disease and <strong>cancer</strong>. What is more, physical activity can also <strong>promote</strong> <strong>self-respect</strong>, mood, sleep <strong>quality</strong>, and energy, as well as <strong>reduce</strong> your risk of <strong>suffering from stress</strong>. "If exercise were a pill, it would be one of the best medicines ever invented," says a health expert.</p>
+                </div>
+                <div class="reflection"><p>🧘 讨论：你一周运动几次？运动之后你的感受有什么变化？</p></div>
+            </div>
+
+            <!-- ================= Unit 3 ================= -->
+            <div id="unit3" class="lesson-card">
+                <div class="lesson-header"><span class="unit-badge">Unit 3 · 实习与职场</span><h1>Internship & Huaxia Program</h1></div>
+                <div class="dialogue">
+                    <p><em>Li Yanqing is talking to his student, Ella Baker, on the phone.</em></p>
+                    <div class="speaker">Li Yanqing:</div> <p>Hello, Ella! How is it going with your <strong>internship</strong>?</p>
+                    <div class="speaker">Ella Baker:</div> <p>Hi, Mr. Li. So far, so good. I've finished the pre-service training <strong>organized</strong> by the Human Resources Department. Now, I'm a <strong>confident</strong> <strong>receptionist</strong>!</p>
+                    <div class="speaker">Li Yanqing:</div> <p>Great! Tell me more about it.</p>
+                    <div class="speaker">Ella Baker:</div> <p>Well, I welcome guests at the <strong>reception</strong>, help with check-ins and check-outs, and answer telephone calls.</p>
+                    <div class="speaker">Li Yanqing:</div> <p>How do you feel?</p>
+                    <div class="speaker">Ella Baker:</div> <p>It was a <strong>challenge</strong> at the beginning. There's still a lot to learn in the real workplace.</p>
+                    <div class="speaker">Li Yanqing:</div> <p>Do you get along well with your <strong>colleagues</strong>?</p>
+                    <div class="speaker">Ella Baker:</div> <p>Of course! We're friends now. Excuse me, Mr. Li. My training teacher is coming to check today's training <strong>report</strong>. I have to hang up now.</p>
+                    <div class="speaker">Li Yanqing:</div> <p>OK. Bye-bye, then.</p>
+                    <div class="speaker">Ella Baker:</div> <p>Bye-bye, sir.</p>
+                </div>
+                <div class="passage">
+                    <p>Huaxia Company builds a great internship <strong>program</strong> for vocational school students who dream of a <strong>career</strong> in an international trading company.</p>
+                    <p><strong>REAL WORK ARRANGEMENTS</strong><br>Trainees will successfully complete real tasks. Challenges are sure to come. Practice will turn <strong>interns</strong> into full-time hires. The Human Resources Department will <strong>keep track of</strong> each trainee's practice. They will check <strong>job descriptions</strong> and <strong>procedures</strong> with the trainee's manager and mentor, and <strong>make sure</strong> it is the truth of work experience.</p>
+                    <p><strong>CLEAR AND DETAILED TRAINING</strong><br>Training includes <strong>sections</strong> before, during, and after the trainee's work in the company. The program starts with a pre-service training program to get the students prepared for the real <strong>deal</strong>. After that, interns continue to <strong>receive</strong> help from company mentors, trainee apps and company-school-student chat groups. <strong>Performance</strong> reports and long-term instruction services will also help the students even after the training program.</p>
+                    <p><strong>SCHOLARSHIPS</strong><br>Each department of the company will choose one best trainee. He or she will receive the Huaxia New Star Scholarship as a prize.</p>
+                </div>
+                <div class="quiz"><p>💼 思考：实习中“真实任务”为什么重要？你期待从实习中获得什么？</p></div>
+            </div>
+
+            <!-- ================= Unit 4 ================= -->
+            <div id="unit4" class="lesson-card">
+                <div class="lesson-header"><span class="unit-badge">Unit 4 · 志愿服务</span><h1>Volunteer & Palace Museum</h1></div>
+                <div class="dialogue">
+                    <p><em>Sally, an overseas student from Canada, is talking with Mr. Li, a volunteer service organizer.</em></p>
+                    <div class="speaker">Sally:</div> <p>Good morning, sir. I'd like to be a volunteer.</p>
+                    <div class="speaker">Mr. Li:</div> <p><strong>Amazing</strong>! Please introduce yourself.</p>
+                    <div class="speaker">Sally:</div> <p>I came to China three years ago. I <strong>major in</strong> <strong>Elementary</strong> Education in a university, and I'll <strong>graduate</strong> in July. I hope to help the students in rural areas and <strong>gain</strong> some teaching experience.</p>
+                    <div class="speaker">Mr. Li:</div> <p>Have you done any volunteer work before?</p>
+                    <div class="speaker">Sally:</div> <p>Yes. I helped to collect some books and sent them to elementary schools.</p>
+                    <div class="speaker">Mr. Li:</div> <p>How great! What can you help with at a rural school?</p>
+                    <div class="speaker">Sally:</div> <p>Besides English, I'm also good at information technology. I can teach them English and computer science.</p>
+                    <div class="speaker">Mr. Li:</div> <p>How long do you plan to stay there?</p>
+                    <div class="speaker">Sally:</div> <p>About one year.</p>
+                    <div class="speaker">Mr. Li:</div> <p>Thank you, Sally. We'll consider your <strong>application</strong> and <strong>inform</strong> you of the result soon!</p>
+                </div>
+                <div class="passage">
+                    <p>With a rich history, the <strong>Palace</strong> Museum in Beijing receives a huge number of visitors from <strong>home and abroad</strong> each year. It <strong>acts as</strong> a place for people to learn about Chinese history and culture. In order to offer better service to visitors, we need people who are helpful, <strong>patient</strong>, and <strong>responsible</strong>; people who are willing to serve the <strong>public</strong>; people who love and have a good <strong>knowledge</strong> of Chinese history and culture; and people who <strong>are skilled in</strong> communication and <strong>organization</strong>.</p>
+                    <p>The volunteer work <strong>includes</strong>: 1. introducing the architecture and <strong>exhibits</strong> to visitors; 2. guiding visitors during busy seasons; 3. answering questions; 4. doing some simple repair work; 5. doing some cleaning.</p>
+                    <p>Anyone who is aged 20–60, healthy, and can speak Chinese or English is welcome to <strong>apply</strong>. If you are interested, fill in the <strong>electronic</strong> application form online. You will be informed when and where to have a written test and an interview. We are <strong>looking forward to</strong> your <strong>participation</strong>.</p>
+                    <p><em>Volunteer Service Department of the Palace Museum in Beijing</em></p>
+                </div>
+                <div class="reflection"><p>🤝 你想成为故宫志愿者吗？你觉得自己能承担哪项工作？</p></div>
+            </div>
+
+            <!-- ================= Unit 5 ================= -->
+            <div id="unit5" class="lesson-card">
+                <div class="lesson-header"><span class="unit-badge">Unit 5 · 艺术与丝路</span><h1>Picasso & The Silk Road</h1></div>
+                <div class="dialogue">
+                    <p><em>A reporter is interviewing Zhang Qian, a volunteer of the Western Painting Exhibition.</em></p>
+                    <div class="speaker">Reporter:</div> <p>So how long have you prepared for this exhibition?</p>
+                    <div class="speaker">Zhang Qian:</div> <p>For about 3 months.</p>
+                    <div class="speaker">Reporter:</div> <p>Which <strong>artist</strong> <strong>impresses</strong> you most?</p>
+                    <div class="speaker">Zhang Qian:</div> <p>I think I am most <strong>attracted to</strong> the works of the Spanish painter Pablo Picasso. He is one of the greatest artists of the 20th <strong>century</strong>.</p>
+                    <div class="speaker">Reporter:</div> <p>Ah, Picasso. I think even today we are influenced by his ideas. Which work is your favorite?</p>
+                    <div class="speaker">Zhang Qian:</div> <p>Oh, it's <em>The Portrait</em>.</p>
+                    <div class="speaker">Reporter:</div> <p>Why?</p>
+                    <div class="speaker">Zhang Qian:</div> <p>The eyes of the artist in the picture are so <strong>curious</strong>.</p>
+                    <div class="speaker">Reporter:</div> <p>Those eyes are also very <strong>attractive</strong>.</p>
+                    <div class="speaker">Zhang Qian:</div> <p>Yes, <strong>indeed</strong>. His eyes mean so much. When we look at Picasso's paintings, there is always something <strong>fresh</strong>. This is Picasso's gift to us.</p>
+                    <div class="speaker">Reporter:</div> <p>You have really helped me understand Picasso much better. Thank you so much.</p>
+                </div>
+                <div class="passage">
+                    <p>Did you know that <strong>the Silk Road</strong> was neither an <strong>actual</strong> road nor a single <strong>route</strong>? What's more, there were not only routes on land but also routes by sea.</p>
+                    <p>The Maritime Silk Road started during the Qin Dynasty and reached its <strong>peak</strong> during the Ming Dynasty. It <strong>linked</strong> Chinese ports with Korea, Japan, South Asia, and even East Africa. The famous explorer who traveled this sea route was Zheng He in the Ming Dynasty.</p>
+                    <p>The ancient Silk Road also has a long history. <strong>As early as</strong> over 2 000 years ago, China and ancient Rome were already connected by the Silk Road. During the Eastern Han Dynasty, Gan Ying was sent to <strong>search for</strong> "Da Qin," the Chinese name of the Roman Empire at that time. The famous explorer Marco Polo's travels caused the first wave of "China fever" among European countries. Strong evidence suggests that silk products were introduced to Greece from China in the 6th century <strong>BC</strong>. Great inventions of ancient China, such as paper-making, reached Europe by the Silk Road. These inventions <strong>contributed to</strong> the development of <strong>Western</strong> societies.</p>
+                    <p>The Silk Road was a path of cultural <strong>exchanges</strong> between the East and the West. Many people over the centuries traveled the Silk Road in search of friendship between different parts of the world.</p>
+                </div>
+                <div class="quiz"><p>🎨 拓展：丝绸之路传播了哪些重要的文化和技术？请举两例。</p></div>
+            </div>
+
+            <!-- ================= Unit 6 ================= -->
+            <div id="unit6" class="lesson-card">
+                <div class="lesson-header"><span class="unit-badge">Unit 6 · 工匠精神</span><h1>Swiss Watches & Cook Ding</h1></div>
+                <div class="dialogue">
+                    <p><em>Tina, a vocational school student, is visiting a Swiss watchmaking workshop. She is talking with the guide.</em></p>
+                    <div class="speaker">Guide:</div> <p>Now we are in the workshop. You know, every watch is <strong>designed</strong> and made here.</p>
+                    <div class="speaker">Tina:</div> <p>Wow, what a wonderful watch! How did the watchmakers make it?</p>
+                    <div class="speaker">Guide:</div> <p>It takes a lot of work to make such a watch. The watchmakers usually <strong>spend</strong> several months <strong>completing</strong> one <strong>product</strong>.</p>
+                    <div class="speaker">Tina:</div> <p>What qualities should the watchmakers have?</p>
+                    <div class="speaker">Guide:</div> <p><strong>Patience</strong>, first. The watchmakers need to <strong>focus on</strong> every small detail in the whole <strong>process</strong>.</p>
+                    <div class="speaker">Tina:</div> <p>That really <strong>requires</strong> great patience.</p>
+                    <div class="speaker">Guide:</div> <p><strong>Exactly</strong>. For hundreds of years, showing accurate time has always been the goal of the watchmakers.</p>
+                    <div class="speaker">Tina:</div> <p>It is also important for them to be <strong>creative</strong>, I think.</p>
+                    <div class="speaker">Guide:</div> <p>You are right. Swiss watches <strong>are</strong> always <strong>connected to</strong> their <strong>impressive</strong> design and high quality. Swiss watchmakers have developed a <strong>unique</strong> tradition.</p>
+                    <div class="speaker">Tina:</div> <p>I know what Swiss Made <strong>stands for</strong> now!</p>
+                </div>
+                <div class="passage">
+                    <p><strong>Once upon a time</strong>, a cook named Ding was asked to butcher an ox for King Hui. As he worked, his <strong>movements</strong> were beautiful, like dancing to the music. The sound of the knife between the bones was gentle, like soft music at night. When the butcher finished, the king said, "Wow, your skill is amazing!"</p>
+                    <p>The butcher replied, "It was nothing really. When I first <strong>took up</strong> the job, what I saw was the whole ox. But after I had been at it for a few years and butchered a good number of oxen, what I saw was no longer the whole ox, but just its structure. Ever since then, I have stopped using my eyes and used my mind instead, knowing where every bone and joint is and where to cut exactly."</p>
+                    <p>Through years of practice, the cook finally made an <strong>outstanding</strong> <strong>achievement</strong> in butchering. Even today, his story is still told to show that a good craftsman comes from continued practice.</p>
+                </div>
+                <div class="reflection"><p>⚙️ 工匠精神：结合庖丁解牛，谈谈“由技入道”对你的专业学习有什么启发。</p></div>
+            </div>
+
+            <!-- ================= Unit 7 ================= -->
+            <div id="unit7" class="lesson-card">
+                <div class="lesson-header"><span class="unit-badge">Unit 7 · 科技创新</span><h1>Drones & Smart Life</h1></div>
+                <div class="dialogue">
+                    <p><em>At the Science and Technology Expo, one guest is interested in the use of drones and comes to the receptionist for more information.</em></p>
+                    <div class="speaker">Receptionist:</div> <p>Good afternoon, sir! What can I do for you?</p>
+                    <div class="speaker">Guest:</div> <p>Good afternoon. I want to <strong>pick</strong> a drone that can help me on the farm.</p>
+                    <div class="speaker">Receptionist:</div> <p>What kind of drone are you interested in?</p>
+                    <div class="speaker">Guest:</div> <p>I'm still not sure. The type with high quality and reasonable price, I guess. What do you <strong>recommend</strong>?</p>
+                    <div class="speaker">Receptionist:</div> <p>How about this one? It's the <strong>latest</strong> product and is well received by <strong>customers</strong>.</p>
+                    <div class="speaker">Guest:</div> <p>What's the <strong>function</strong> of it?</p>
+                    <div class="speaker">Receptionist:</div> <p>It can help farmers check the growth of crops, plant seeds and <strong>spray</strong> to kill pests. Drones can also be used for picture-taking, <strong>delivery</strong>, light shows at celebrations, etc. And we have a two-year <strong>guarantee</strong> on our new product.</p>
+                    <div class="speaker">Guest:</div> <p>Wow, sounds great. Is it easy to <strong>operate</strong>?</p>
+                    <div class="speaker">Receptionist:</div> <p>Yes. We've got training <strong>videos</strong> for you. This way, please.</p>
+                </div>
+                <div class="passage">
+                    <p>Believe it or not, technology has left a mark on our lives. In the past, you had to go out to get food, and now you can order <strong>online</strong> and get it delivered to your doorstep. <strong>In the beginning</strong>, people <strong>were doubtful about</strong> spending money on a product without seeing it face to face, but now more than 90% of them prefer online shopping.</p>
+                    <p>Every person is <strong>surrounded</strong> by technology <strong>in a way</strong>. A typical example is the <strong>Internet of Things (IoT)</strong>. It <strong>introduces</strong> the <strong>features</strong> of <strong>smart</strong> homes where you can <strong>turn</strong> lights <strong>on</strong> and <strong>off</strong> through your smart phone. Similarly, it allows you to lock the doors of your entire house by making a few clicks. Hence, <strong>besides</strong> making lives easier, it is promoting a safe environment at home.</p>
+                    <p>It is amazing to think that we managed to go from the big landline phones to small wireless computers in only a few decades. Now, you can check the web, make calls, watch videos, and even work on your smart phone.</p>
+                    <p>Technological innovations have truly changed our lives in so many ways. They are <strong>benefiting</strong> almost every industry while changing the way things work. And, of course, innovation has not stopped. You will surely welcome bigger and better innovations sooner or later. After all, the future is all about robots, smart homes, and self-driving cars.</p>
+                </div>
+                <div class="quiz"><p>📱 未来畅想：你希望下一个改变生活的技术是什么？为什么？</p></div>
+            </div>
+
+            <!-- ================= Unit 8 ================= -->
+            <div id="unit8" class="lesson-card">
+                <div class="lesson-header"><span class="unit-badge">Unit 8 · 环境保护</span><h1>Garbage Sorting & The Stream</h1></div>
+                <div class="dialogue">
+                    <p><em>John Smith lives in Beijing. He is talking with a community clerk about garbage sorting.</em></p>
+                    <div class="speaker">John Smith:</div> <p>I saw some new <strong>dustbins</strong> in our <strong>neighborhood</strong>. What are they for?</p>
+                    <div class="speaker">Clerk:</div> <p>Garbage sorting.</p>
+                    <div class="speaker">John Smith:</div> <p>But I don't know how to do that.</p>
+                    <div class="speaker">Clerk:</div> <p>Don't worry, Mr. Smith. Here's a <strong>handbook</strong> about it. There are also garbage sorting apps for cell phones.</p>
+                    <div class="speaker">John Smith:</div> <p>That's great. Can you give me more examples of recyclable <strong>waste</strong>?</p>
+                    <div class="speaker">Clerk:</div> <p>Yes. Please look at the checklist. Paper, cans, and bottles can be recycled. Paint, bulbs, and <strong>batteries</strong> cannot because they are toxic.</p>
+                    <div class="speaker">John Smith:</div> <p>Good. That explains everything. I want to know what will happen to the waste.</p>
+                    <div class="speaker">Clerk:</div> <p>After being <strong>recycled</strong>, the waste can be made into other materials.</p>
+                    <div class="speaker">John Smith:</div> <p>Hmm, why should we do this? It takes more effort.</p>
+                    <div class="speaker">Clerk:</div> <p>In this way, we can help reduce waste and <strong>protect</strong> the environment.</p>
+                    <div class="speaker">John Smith:</div> <p>I see. This is a good project. Everyone should join it.</p>
+                </div>
+                <div class="passage">
+                    <p>I always think of my <strong>childhood</strong> experience in an African village. I would visit a <strong>stream</strong> next to our home to get water for my mother. I would drink water <strong>straight</strong> from the stream. I would play with the fallen flowers in the stream. And I would try to touch all kinds of fish. But every time I put my little fingers under them, they would go away. Later, I saw thousands of young fish swimming through the clear water <strong>against</strong> the background of the brown earth. This is the world I received from my parents.</p>
+                    <p>Today, over 50 years later, the stream has <strong>dried up</strong>. Women walk long <strong>distances</strong> for water, which is not always clean, and children don't even know what they have lost. It is <strong>not until</strong> now that I <strong>realize</strong> the importance of protecting the environment.</p>
+                    <p>It's time we took action for future generations! We should save water and make the best use of it. <strong>At the same time</strong>, trees should be planted as many as possible. What's more, we can always go green by carrying our cloth bags while shopping and taking public <strong>transportation</strong> or <strong>shared bikes</strong> while moving around.</p>
+                    <p>If everyone gets <strong>involved</strong>, we will be able to protect the home of the young fish and give back to our children a world of beauty and wonder.</p>
+                </div>
+                <div class="reflection"><p>🌍 行动倡议：写三条你能坚持的环保小习惯，并分享给家人。</p></div>
+            </div>
+
+            <footer>📚 完整课本 · 8个单元全部内容 | 对话+阅读+练习 | 点击目录快速跳转</footer>
+        </main>
+    </div>
+</div>
+
+<script>
+    // 选择题通用检查函数
+    function checkAnswer(radioGroupName, correctValue, resultId) {
+        let radios = document.getElementsByName(radioGroupName);
+        let selected = null;
+        for (let i = 0; i < radios.length; i++) {
+            if (radios[i].checked) {
+                selected = radios[i].value;
+                break;
+            }
+        }
+        let resultDiv = document.getElementById(resultId);
+        if (!selected) {
+            resultDiv.innerHTML = "⚠️ 请先选择一个选项。";
+            resultDiv.style.color = "#b86b2c";
+        } else if (selected === correctValue) {
+            resultDiv.innerHTML = "✅ 回答正确！";
+            resultDiv.style.color = "#1f6e43";
+        } else {
+            resultDiv.innerHTML = "❌ 不正确，再试试看。";
+            resultDiv.style.color = "#b13e3e";
+        }
+    }
+
+    // 滚动目录高亮
+    const sections = document.querySelectorAll('.lesson-card');
+    const navLinks = document.querySelectorAll('#toc-list a');
+
+    function changeActiveLink() {
+        let current = '';
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop - 120;
+            const sectionBottom = sectionTop + section.offsetHeight;
+            if (window.scrollY >= sectionTop && window.scrollY < sectionBottom) {
+                current = section.getAttribute('id');
+            }
+        });
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            const href = link.getAttribute('href').substring(1);
+            if (href === current) {
+                link.classList.add('active');
+            }
+        });
+    }
+    window.addEventListener('scroll', changeActiveLink);
+    window.addEventListener('load', changeActiveLink);
+</script>
+</body>
+</html>
